@@ -1,3 +1,4 @@
+import { Search } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,9 @@ const Header = () => {
   // Hide CTA buttons on login/signup routes
   const hideCTA =
     location.pathname === "/login" || location.pathname === "/signup" || location.pathname === "/otp-verification" || location.pathname=== "/profile-form";
+    const token = localStorage.getItem("token");
+    const isLoggedIn = !!token;
+ 
 
   // Replace anchors with actual routes
   const navItems = [
@@ -51,16 +55,33 @@ const Header = () => {
           </nav>
 
           {/* Desktop CTA (hidden on login/signup) */}
-          {!hideCTA && (
-            <div className="hidden md:flex items-center space-x-4">
-              <Button variant="outline" size="sm" asChild>
-                <Link to="/login">Sign In</Link>
-              </Button>
-              <Button variant="hero" size="sm" asChild>
-                <Link to="/signup">Join Alumni</Link>
-              </Button>
-            </div>
-          )}
+          {/* Right-side Buttons */}
+          <div className="hidden md:flex items-center space-x-4">
+            {!isLoggedIn ? (
+              <>
+                {!hideCTA && (
+                  <>
+                    <Button variant="outline" size="sm" asChild>
+                      <Link to="/login">Sign In</Link>
+                    </Button>
+                    <Button variant="hero" size="sm" asChild>
+                     <Link to="/signup">Join Alumni</Link>
+                    </Button>
+                  </>
+                )}
+              </>
+            ) : (
+              // Show search button after login
+              <Link
+                to="/search"
+                className="p-2 rounded-full bg-primary text-white hover:bg-primary/80 transition"
+                title="Search Directory"
+              >
+                <Search className="h-5 w-5" />
+              </Link>
+            )}
+          </div>
+
 
           {/* Mobile Menu Button */}
           <button

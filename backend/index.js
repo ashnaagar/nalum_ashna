@@ -9,6 +9,7 @@ const helmet = require("helmet");
 const cookieParser = require("cookie-parser");
 const dbConnect = require("./config/database.config.js");
 const profileRoutes = require("./routes/profile/index.js");
+const profileSearchRoutes = require("./routes/profile/searchProfile.js");
 const pdfParser = require("./routes/parser.js");
 app.use(cors({
   origin: ['https://nalum.vercel.app', 'http://localhost:8080'],
@@ -23,6 +24,7 @@ dbConnect();
 
 app.use("/auth", authRoutes);
 app.use("/profile", profileRoutes);
+app.use("/profile/search", profileSearchRoutes);
 app.use("/parser", pdfParser);
 // a sample api call to check if the backend is working
 app.get("/health", (req, res) => {

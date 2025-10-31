@@ -35,7 +35,7 @@ const Signup = () => {
 
   const handleSignUp = async () => {
     try {
-      const response = await api.post('/auth/sign-up', {
+const response = await api.post('/auth/sign-up', {
           name: formData.name,
           email: formData.email,
           role: formData.role,
